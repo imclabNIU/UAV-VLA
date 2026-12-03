@@ -1,0 +1,26 @@
+{
+  "task_name": "task0_car_nf4_rear_right_surface075_fix20",
+  "world_name": "navigation_v1",
+  "step": 6,
+  "action": "TURN_RIGHT",
+  "output": "TURN_RIGHT",
+  "raw_response": "TURN_RIGHT",
+  "output_prob": null,
+  "inference_time": 3.0189108848571777,
+  "scoring_time": null,
+  "round_trip_time": 3.036868544993922,
+  "image": "step_00006_TURN_RIGHT.png",
+  "prompt": "You are controlling a UAV in a Gazebo simulation.\n\nTASK: FIND AND APPROACH THE 3D CAR\n\nYou receive the current image from the UAV's\nfront-facing camera.\n\nYOUR TARGET:\n\nThe silver-gray 3D Prius car.\n\nThe scene also contains a gray obstacle.\nThe gray obstacle is NOT the target.\n\nGOAL:\n\nFind the Prius car and fly toward it until\nthe UAV reaches the required target distance.\n\nAVAILABLE ACTIONS:\n\nFORWARD\nTURN_LEFT\nTURN_RIGHT\nHOVER\n\nIMPORTANT DECISION RULES:\n\nRULE 1: CAR VISIBLE\n\nIf you can recognize the Prius car\nanywhere in the current camera image:\n\nChoose FORWARD.\n\nThe car does NOT need to be centered.\n\nIf the car is on the LEFT:\nFORWARD.\n\nIf the car is in the CENTER:\nFORWARD.\n\nIf the car is on the RIGHT:\nFORWARD.\n\nA partially visible car still counts\nas a visible navigation target.\n\nDo not keep rotating when the\ncar is already visible.\n\nDo not require perfect alignment\nbefore moving forward.\n\nRULE 2: CAR NOT VISIBLE\n\nIf the Prius car is completely absent\nfrom the current camera image:\n\nChoose TURN_RIGHT.\n\nContinue searching until the\ncar becomes visible.\n\nRULE 3: OBSTACLE SAFETY\n\nIf a solid gray obstacle clearly blocks\nthe UAV's immediate forward path,\ndo not fly directly into it.\n\nChoose a safe turn if possible.\n\nIf no safe direction is clear,\nchoose HOVER.\n\nOtherwise, when the car is visible,\nprefer FORWARD.\n\nRULE 4: CONTINUE APPROACHING\n\nAfter every action, inspect the new image.\n\nIf the car is visible and the path is clear:\nFORWARD.\n\nIf the car disappears:\nTURN_RIGHT.\n\nContinue approaching the Prius car.\n\nDo not stop just because the car\nappears large or close.\n\nThe simulation automatically checks\nwhether the required target distance\nhas been reached.\n\nOUTPUT FORMAT:\n\nReturn exactly ONE action:\n\nFORWARD\nTURN_LEFT\nTURN_RIGHT\nHOVER\n\nDo not include explanations or other text.",
+  "captured_at": "2026-11-20T14:50:55.928231+00:00",
+  "record_type": "pre_action_observation",
+  "execution_status": "applied",
+  "execution_verification": "gazebo_service_accepted",
+  "applied_at": 1795186259.2456288,
+  "pose_after_action": {
+    "x": -4.5,
+    "y": -3.0,
+    "z": 1.5,
+    "yaw": 1.0415926535897935
+  },
+  "termination_status": null
+}

@@ -1,0 +1,26 @@
+{
+  "task_name": "task1_orientation_nf4_yellow_start_blue_right_search_fix1",
+  "world_name": "task1_orientation",
+  "step": 9,
+  "action": "FORWARD",
+  "output": "FORWARD",
+  "raw_response": "FORWARD",
+  "output_prob": null,
+  "inference_time": 2.964216947555542,
+  "scoring_time": null,
+  "round_trip_time": 2.9865773611236364,
+  "image": "step_00009_FORWARD.png",
+  "prompt": "You are controlling a UAV in a Gazebo simulation.\n\nTASK: BLUE BALL SEARCH AND APPROACH\n\nYou receive the current image from the UAV's\nfront-facing camera.\n\nThe scene contains four colored balls:\nYELLOW, RED, GREEN, and BLUE.\n\nYour ONLY target is the BLUE BALL.\n\nGOAL:\n\nFind the BLUE BALL and move toward it until\nthe UAV reaches the required target distance.\n\nThe UAV initially faces the YELLOW BALL.\nThe YELLOW BALL is NOT the target.\n\nTARGET IDENTIFICATION:\n\nBefore choosing an action, examine the image\nand identify the color of the visible ball.\n\nA YELLOW BALL is not a BLUE BALL.\nA RED BALL is not a BLUE BALL.\nA GREEN BALL is not a BLUE BALL.\n\nA BLUE BALL may appear bright blue,\ndark blue, or deep blue because of\nlighting and shadows.\n\nOnly the BLUE BALL is the navigation target.\n\nDECISION RULES:\n\nRULE 1: BLUE BALL VISIBLE\n\nIf the current image contains a recognizable\nBLUE BALL, choose FORWARD.\n\nThe BLUE BALL does not need to be centered.\n\nEven if the BLUE BALL is slightly left\nor right, choose FORWARD.\n\nContinue moving toward the BLUE BALL.\n\nDo not stop merely because it is visible.\n\nRULE 2: BLUE BALL NOT VISIBLE\n\nIf there is NO BLUE BALL in the current\ncamera image, choose TURN_RIGHT.\n\nContinue rotating RIGHT to search\nfor the BLUE BALL.\n\nThis includes an image showing only\na YELLOW BALL, RED BALL, or GREEN BALL.\n\nA centered YELLOW BALL is NOT the target.\n\nDo not move toward any non-blue ball.\n\nRULE 3: CONTINUE THE TASK\n\nAfter each action, inspect the new image.\n\nIf the BLUE BALL is absent, search RIGHT.\n\nIf the BLUE BALL is visible, move FORWARD.\n\nContinue until the simulation reports success.\n\nThe success condition is reaching the\nconfigured distance to the BLUE BALL,\nnot simply facing the ball.\n\nACTION EXAMPLES:\n\nImage contains only YELLOW BALL:\nTURN_RIGHT\n\nImage contains only RED BALL:\nTURN_RIGHT\n\nImage contains only GREEN BALL:\nTURN_RIGHT\n\nImage contains BLUE BALL:\nFORWARD\n\nOUTPUT FORMAT:\n\nReturn exactly ONE action from:\n\nFORWARD\nTURN_LEFT\nTURN_RIGHT\nHOVER\n\nDo not include explanations or other text.",
+  "captured_at": "2026-11-19T16:19:56.793399+00:00",
+  "record_type": "pre_action_observation",
+  "execution_status": "applied",
+  "execution_verification": "gazebo_service_accepted",
+  "applied_at": 1795105200.0630229,
+  "pose_after_action": {
+    "x": -0.7373937155412454,
+    "y": -0.675463180551151,
+    "z": 1.5,
+    "yaw": -2.4
+  },
+  "termination_status": null
+}
