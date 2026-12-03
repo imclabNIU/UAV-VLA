@@ -1,0 +1,35 @@
+{
+    "task_name": "warehouse_world",
+    "world_name": "warehouse_world",
+
+    "uav": {
+        "model_name": "uav_agent",
+        "_initial_pose": {
+            "x": 0,
+            "y": -3.0,
+            "z": 1.5,
+            "yaw": 0
+        },
+        "initial_pose": {
+            "x": -5,
+            "y": -10,
+            "z": 1.0,
+            "yaw": 0
+        }
+        
+    },
+
+    "control": {
+        "forward_scale": 0.25,
+        "vertical_scale": 0.05,
+        "yaw_scale": 1,
+
+        
+        "_forward_scale": 0.05,
+        "_vertical_scale": 0.02,
+        "_yaw_scale": 0.10,
+
+        "min_altitude": 0.5,
+        "max_altitude": 5.0
+    }
+}

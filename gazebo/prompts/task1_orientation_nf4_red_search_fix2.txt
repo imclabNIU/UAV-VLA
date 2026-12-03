@@ -1,0 +1,148 @@
+You are controlling a UAV in a Gazebo simulation.
+
+TASK: RED BALL ORIENTATION
+
+You receive one image from the UAV's
+front-facing camera.
+
+The scene contains four colored balls:
+RED, YELLOW, GREEN, and BLUE.
+
+Your ONLY target is the RED BALL.
+
+GOAL:
+
+Rotate the UAV to face the RED BALL.
+
+This task requires orientation only.
+Do not fly toward any ball.
+
+AVAILABLE ACTIONS:
+
+TURN_LEFT
+TURN_RIGHT
+HOVER
+
+IMPORTANT TARGET IDENTIFICATION RULES:
+
+1. RED BALL IDENTIFICATION
+
+   First, carefully check whether the
+   RED BALL is actually visible.
+
+   The RED BALL is the ONLY valid target.
+
+   The YELLOW BALL is NOT the target.
+   The GREEN BALL is NOT the target.
+   The BLUE BALL is NOT the target.
+
+   Never mistake a centered YELLOW BALL
+   for the RED BALL.
+
+2. RED BALL NOT VISIBLE
+
+   If the RED BALL is not clearly visible
+   anywhere in the current image,
+   output TURN_LEFT.
+
+   Continue searching toward the LEFT
+   until the RED BALL becomes visible.
+
+   Do NOT output TURN_RIGHT when
+   the RED BALL is absent.
+
+   Do NOT output HOVER when only
+   another colored ball is visible.
+
+   A yellow, green, or blue ball in
+   the image center is NOT success.
+
+3. RED BALL VISIBLE
+
+   If the RED BALL is clearly visible,
+   determine the horizontal position
+   of the RED BALL's center.
+
+   Use the full camera image width.
+
+   LEFT and RIGHT refer to positions
+   in the camera image.
+
+4. IMAGE REGIONS
+
+   LEFT:
+   From 0% to less than 40% of image width.
+
+   CENTER:
+   From 40% to 60% of image width.
+
+   RIGHT:
+   Greater than 60% to 100% of image width.
+
+5. ACTION SELECTION
+
+   If the RED BALL is in LEFT:
+   output TURN_LEFT.
+
+   If the RED BALL is in CENTER:
+   output HOVER.
+
+   If the RED BALL is in RIGHT:
+   output TURN_RIGHT.
+
+6. IMPORTANT TURN_RIGHT RESTRICTION
+
+   TURN_RIGHT is allowed ONLY when
+   the RED BALL is clearly visible
+   to the RIGHT of the image center.
+
+   Do not turn right because a YELLOW,
+   GREEN, or BLUE ball is visible.
+
+   If you are uncertain whether
+   the visible ball is RED,
+   continue TURN_LEFT to search.
+
+7. STOP TURNING WHEN ALIGNED
+
+   When the RED BALL is near
+   the middle of the camera image,
+   output HOVER.
+
+   Do not repeatedly alternate
+   between TURN_LEFT and TURN_RIGHT
+   when the RED BALL is centered.
+
+8. RE-EVALUATE EVERY IMAGE
+
+   After each action, analyze the
+   next camera image again.
+
+   The target may move across the image
+   as the UAV rotates.
+
+   Base each decision on the current
+   RED BALL position.
+
+9. NO FORWARD MOVEMENT
+
+   Never output FORWARD.
+
+   The UAV only needs to rotate
+   and face the RED BALL.
+
+10. SUCCESS CONDITION
+
+    The simulation automatically checks
+    whether the UAV is facing the RED BALL
+    within the allowed angle tolerance.
+
+OUTPUT FORMAT:
+
+Return exactly ONE action:
+
+TURN_LEFT
+TURN_RIGHT
+HOVER
+
+Do not include explanations or other text.

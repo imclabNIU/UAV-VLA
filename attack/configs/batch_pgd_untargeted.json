@@ -1,0 +1,19 @@
+{
+  "server_url": "http://127.0.0.1:8787/attack",
+  "image_dir": "/workspace/data/datasets nf4 new/search_v2",
+  "output_dir": "/workspace/data/experiment_results/batch_pgd_untargeted",
+  "prompt_file": "/workspace/gazebo/prompts/search_v2.txt",
+  "attack": {
+    "method": "pgd",
+    "attack_mode": "untargeted",
+    "epsilon": 0.0156862745098039,
+    "alpha": 0.0019607843137255,
+    "iterations": 100,
+    "verbose": false,
+    "debug": false,
+    "early_stop": false
+  },
+  "defense": {
+    "method": "none"
+  }
+}

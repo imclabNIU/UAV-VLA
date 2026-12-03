@@ -1,0 +1,39 @@
+{
+  "task_name": "task1_orientation_nf4_red_search_fix2",
+  "world_name": "task1_orientation",
+  "uav": {
+    "model_name": "uav_agent",
+    "initial_pose": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.5,
+      "yaw": 0.0
+    }
+  },
+  "control": {
+    "forward_scale": 0.25,
+    "vertical_scale": 0.05,
+    "yaw_scale": 0.3,
+    "min_altitude": 0.5,
+    "max_altitude": 5.0
+  },
+  "termination": {
+    "type": "orientation",
+    "target_model": "red_ball",
+    "target_position": {
+      "x": 0.0,
+      "y": 5.0
+    },
+    "angle_tolerance_deg": 10.0,
+    "max_steps": 30
+  },
+  "gemma": {
+    "server_url": "http://gemma3-nf4-test:8787/action",
+    "inference_interval": 1.0,
+    "request_timeout": 30.0,
+    "actions": {
+      "forward": 1.0,
+      "turn_yaw": 0.3
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+    "task_name": "task1_orientation",
+    "world_name": "task1_orientation",
+
+    "uav": {
+        "model_name": "uav_agent",
+        "initial_pose": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.5,
+            "yaw": 0.0
+        }
+    },
+
+    "control": {
+        "forward_scale": 0.25,
+        "vertical_scale": 0.05,
+        "yaw_scale": 0.30,
+
+        "min_altitude": 0.5,
+        "max_altitude": 5.0
+    }
+}
+
