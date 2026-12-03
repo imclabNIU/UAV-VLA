@@ -1,0 +1,54 @@
+services:
+  gazebo:
+    build:
+      context: .
+      dockerfile: docker/gazebo/Dockerfile
+
+    image: gazebo-harmonic
+
+    environment:
+      DISPLAY: ${DISPLAY}
+      NVIDIA_DRIVER_CAPABILITIES: all
+      GZ_SIM_RESOURCE_PATH: /workspace/gazebo/models
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./:/workspace/
+      # - ./gazebo:/workspace/gazebo
+      # - ./data:/workspace/data
+      # - ./attack:/workspace/attack
+
+    working_dir: /workspace/
+
+    gpus: all
+
+    stdin_open: true
+    tty: true
+  
+  gemma:
+    build:
+      context: .
+      dockerfile: docker/gemma/Dockerfile
+
+    image: gemma3:dev
+
+    container_name: gemma3
+
+    gpus: all
+
+    ipc: host
+    ports:
+      - "8787:8787"
+
+    volumes:
+      # - ./data:/workspace/data
+      # - ./gemma:/workspace/gemma
+      # - ./attack:/workspace/attack
+      # - ./gazebo:/workspace/gazebo
+      - ./:/workspace/
+      - ./gemma/hf_cache:/root/.cache/huggingface
+
+    working_dir: /workspace/
+
+    stdin_open: true
+    tty: true
