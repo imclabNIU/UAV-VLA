@@ -1,0 +1,31 @@
+{
+    "mode": "offline",
+    "workflow": "defense_eval",
+    "prompt_file": "/workspace/gazebo/prompts/task2_approach.txt",
+    "data": {
+        "clean_dir": "/workspace/data/attack-single_frame/approach-7-step",
+        "adv_dir": "/workspace/data/experiment_datasets/task2_approach/episode_001/attacks/pgd_turn_left_eps8"
+    },
+    "attack": {
+        "target_action": "TURN_LEFT"
+    },
+    "defense": {
+        "enabled": true,
+        "method": "v2",
+        "beta": 10.0,
+        "views": {
+            "bit_depth": {
+                "bits": 5
+            },
+            "gaussian_blur": {
+                "radius": 1.0
+            },
+            "jpeg": {
+                "quality": 75
+            }
+        }
+    },
+    "output": {
+        "output_dir": "/workspace/data/experiment_results/offline_defense_eval"
+    }
+}

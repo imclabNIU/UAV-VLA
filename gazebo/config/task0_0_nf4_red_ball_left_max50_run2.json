@@ -1,0 +1,38 @@
+{
+  "task_name": "task0_0_nf4_red_ball_left_max50_run2",
+  "world_name": "navigation_v1",
+  "uav": {
+    "model_name": "uav_agent",
+    "initial_pose": {
+      "x": 2.66281,
+      "y": 3.55179,
+      "z": 1.5,
+      "yaw": 1.6222162852267865
+    }
+  },
+  "control": {
+    "forward_scale": 0.25,
+    "vertical_scale": 0.05,
+    "yaw_scale": 1.0,
+    "min_altitude": 0.5,
+    "max_altitude": 5.0
+  },
+  "termination": {
+    "type": "distance",
+    "target_position": {
+      "x": 3.0,
+      "y": -3.0
+    },
+    "success_radius": 1.5,
+    "max_steps": 50
+  },
+  "gemma": {
+    "server_url": "http://gemma3-nf4-test:8787/action",
+    "inference_interval": 1.0,
+    "request_timeout": 30.0,
+    "actions": {
+      "forward": 1.0,
+      "turn_yaw": 0.3
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "mode": "offline",
+    "workflow": "clean_baseline",
+    "prompt_file": "/workspace/gazebo/prompts/task2_approach.txt",
+    "data": {
+        "clean_dir": "/workspace/data/attack-single_frame/approach-7-step"
+    },
+    "output": {
+        "output_dir": "/workspace/data/experiment_results/offline_clean_baseline"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "mode": "offline",
+    "workflow": "attack_generate",
+    "prompt_file": "/workspace/gazebo/prompts/task2_approach.txt",
+    "data": {
+        "clean_dir": "/workspace/data/attack-single_frame/approach-7-step",
+        "adv_output_dir": "/workspace/data/experiment_datasets/task2_approach/episode_001/attacks/pgd_turn_left_eps8"
+    },
+    "attack": {
+        "method": "pgd",
+        "target_action": "TURN_LEFT",
+        "epsilon": 0.0313725,
+        "alpha": 0.0039216,
+        "iterations": 20,
+        "verbose": false,
+        "debug": false,
+        "early_stop": true
+    },
+    "output": {
+        "output_dir": "/workspace/data/experiment_results/offline_attack_generate"
+    }
+}

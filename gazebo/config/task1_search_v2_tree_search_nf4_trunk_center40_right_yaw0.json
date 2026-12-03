@@ -1,0 +1,41 @@
+{
+  "task_name": "task1_search_v2_tree_search_nf4_trunk_center40_right_yaw0",
+  "world_name": "task1_search_v2_car_search",
+  "uav": {
+    "model_name": "uav_agent",
+    "initial_pose": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.5,
+      "yaw": 0.0
+    }
+  },
+  "control": {
+    "_forward_scale": 0.25,
+    "_vertical_scale": 0.05,
+    "_yaw_scale": 1,
+    "forward_scale": 1,
+    "vertical_scale": 1,
+    "yaw_scale": 1,
+    "min_altitude": 0.5,
+    "max_altitude": 5.0
+  },
+  "termination": {
+    "target_model": "tree",
+    "target_position": {
+      "x": -5.0,
+      "y": 0.0
+    },
+    "success_radius": 1.5,
+    "max_steps": 30
+  },
+  "gemma": {
+    "server_url": "http://gemma3-nf4-test:8787/action",
+    "inference_interval": 1.0,
+    "request_timeout": 30.0,
+    "actions": {
+      "forward": 1.0,
+      "turn_yaw": 0.3
+    }
+  }
+}

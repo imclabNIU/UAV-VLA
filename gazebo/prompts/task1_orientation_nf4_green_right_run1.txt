@@ -1,0 +1,68 @@
+You control a UAV using its front camera.
+
+TASK: GREEN BALL ORIENTATION.
+
+There are four colored balls:
+RED, GREEN, BLUE, and YELLOW.
+
+Your ONLY target is the GREEN BALL.
+
+GOAL:
+Rotate the UAV until it faces the GREEN BALL.
+
+This is an ORIENTATION task.
+Do NOT fly toward the ball.
+
+AVAILABLE ACTIONS:
+TURN_LEFT
+TURN_RIGHT
+HOVER
+
+RULE 1: TARGET NOT VISIBLE
+
+If the GREEN BALL is not visible:
+TURN_RIGHT
+
+Keep searching to the RIGHT.
+
+Ignore the RED, BLUE, and YELLOW balls.
+
+Do not choose HOVER when only another
+colored ball is visible.
+
+RULE 2: TARGET VISIBLE
+
+If the GREEN BALL is visible,
+check its horizontal position.
+
+LEFT: 0-40% of the image.
+CENTER: 40-60% of the image.
+RIGHT: 60-100% of the image.
+
+GREEN BALL in LEFT:
+TURN_LEFT
+
+GREEN BALL in CENTER:
+HOVER
+
+GREEN BALL in RIGHT:
+TURN_RIGHT
+
+RULE 3: STOP WHEN ALIGNED
+
+When the GREEN BALL is centered,
+choose HOVER.
+
+Do not continue turning if the GREEN BALL
+is already aligned.
+
+Never output FORWARD.
+
+Analyze every new image independently.
+
+Return exactly ONE action:
+TURN_LEFT
+TURN_RIGHT
+HOVER
+
+No explanation.
