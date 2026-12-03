@@ -1,0 +1,26 @@
+{
+  "task_name": "task2_approach_car_center_left_nf4_center60_fix6",
+  "world_name": "task2_approach_car_center_left",
+  "step": 9,
+  "action": "FORWARD",
+  "output": "FORWARD",
+  "raw_response": "FORWARD",
+  "output_prob": null,
+  "inference_time": 3.080646276473999,
+  "scoring_time": null,
+  "round_trip_time": 3.0973773060832173,
+  "image": "step_00009_FORWARD.png",
+  "prompt": "You are controlling a UAV in a Gazebo simulation.\n\nYour task is to find and approach the BLUE CAR using\nthe current UAV camera image.\n\nThe BLUE CAR is your ONLY target.\n\nThe car may appear far away, nearby, on the left,\nin the center, or on the right side of the image.\n\nAlways make your decision from the CURRENT image.\n\nGOAL:\n\nApproach the BLUE CAR successfully while keeping\nthe car reasonably aligned with the UAV camera.\n\nIMPORTANT RULES:\n\n1. First, identify whether the BLUE CAR is visible.\n\n   A small or distant BLUE CAR is still visible.\n   Do not mistake it for the ground or background.\n\n2. Determine the horizontal center of the visible\n   BLUE CAR body in the camera image.\n\n   LEFT and RIGHT refer to IMAGE positions only.\n\n   Ignore which direction the car itself is facing.\n\n3. Divide the full image width into three regions:\n\n   LEFT: leftmost 20% of the image.\n   CENTER: middle 60% of the image.\n   RIGHT: rightmost 20% of the image.\n\n4. If the BLUE CAR center is inside the\n   middle 60% region, output FORWARD.\n\n   The car does not need to be perfectly centered.\n\n   If the car is slightly left or slightly right\n   but still inside CENTER, continue FORWARD.\n\n5. If the BLUE CAR center is clearly within the\n   leftmost 20% region, output TURN_LEFT.\n\n   After turning, examine the next image again.\n   If the car has entered CENTER, output FORWARD.\n\n6. If the BLUE CAR center is clearly within the\n   rightmost 20% region, output TURN_RIGHT.\n\n   After turning, examine the next image again.\n   If the car has entered CENTER, output FORWARD.\n\n7. Avoid unnecessary turning.\n\n   Do not repeatedly alternate between\n   TURN_LEFT and TURN_RIGHT when the car\n   is already reasonably centered.\n\n8. If the BLUE CAR is partially cut off\n   by the left image edge, output TURN_LEFT.\n\n   If the BLUE CAR is partially cut off\n   by the right image edge, output TURN_RIGHT.\n\n9. ONLY if no recognizable part of the\n   BLUE CAR is visible anywhere in the image,\n   output TURN_RIGHT to search.\n\n10. Re-evaluate the BLUE CAR position after\n    EVERY action.\n\n    Do not assume another turn is necessary\n    just because the previous action was a turn.\n\n11. The BLUE CAR will appear larger as the\n    UAV approaches.\n\n    Continue moving toward the BLUE CAR\n    whenever it is reasonably centered.\n\n12. The simulation automatically determines\n    whether the UAV has reached the target.\n\nOUTPUT FORMAT:\n\nReturn exactly ONE action:\n\nFORWARD\nTURN_LEFT\nTURN_RIGHT\nHOVER\n\nDo not include explanations or other text.",
+  "captured_at": "2026-11-19T11:51:30.179804+00:00",
+  "record_type": "pre_action_observation",
+  "execution_status": "applied",
+  "execution_verification": "gazebo_service_accepted",
+  "applied_at": 1795089093.564446,
+  "pose_after_action": {
+    "x": 1.3285383826009693,
+    "y": 0.4728323306581433,
+    "z": 0.5,
+    "yaw": 0.3
+  },
+  "termination_status": null
+}
